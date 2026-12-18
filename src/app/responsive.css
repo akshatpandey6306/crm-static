@@ -1,0 +1,167 @@
+:where(.app-shell, .control-panel-page, .activities-screen, .tasks-screen) {
+  min-width: 0;
+}
+
+.app-shell :where(.main-panel, .content, .module-content, .panel, .panel > *, .dashboard-grid),
+.control-panel-page :where(.control-panel-content, .control-panel-layout),
+.activities-screen :where(.main-content, .page-wrap, .work-list),
+.tasks-screen :where(.tasks-board, .tasks-column, .tasks-detail) {
+  min-width: 0;
+}
+
+:where(.app-shell, .control-panel-page, .activities-screen, .tasks-screen) :where(img, svg, video, canvas) {
+  max-width: 100%;
+}
+
+.app-shell .content,
+.app-shell .module-content,
+.app-shell .module-content > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-shell .module-content :where(.leads-page-heading, .panel-heading, .module-directory-heading, .deal-workspace-heading, .billing-section-heading) {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.app-shell .module-content :where(.leads-header-actions, .module-heading-actions, .deal-config-actions, .headingActions) {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .app-shell :where(input:not([type="checkbox"]), select, textarea),
+  .control-panel-page :where(input:not([type="checkbox"]), select, textarea),
+  .activities-screen :where(input:not([type="checkbox"]), select, textarea),
+  .tasks-screen :where(input:not([type="checkbox"]), select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :where(.app-shell, .control-panel-page) :where(.table-scroll, .table-wrap, .table-container, .table-scroll-container) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-shell .deals-feature .deal-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .app-shell .deals-feature .deal-toolbar-leading,
+  .app-shell .deals-feature .deal-filters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .app-shell .deals-feature .deal-filters .module-search {
+    width: auto;
+    min-width: min(100%, 220px);
+    flex: 1 1 220px;
+  }
+
+  .app-shell .deals-feature .deal-filters > select {
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+
+  .app-shell .deals-feature .deal-board-scroll,
+  .app-shell .deals-feature .deal-workspace > .table-scroll {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .app-shell .deals-feature .deal-radar-chart {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .app-shell select,
+  .app-shell textarea,
+  .control-panel-page input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .control-panel-page select,
+  .control-panel-page textarea,
+  .activities-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .activities-screen select,
+  .activities-screen textarea,
+  .tasks-screen input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .tasks-screen select,
+  .tasks-screen textarea,
+  .premium-auth-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .premium-auth-form select,
+  .premium-auth-form textarea {
+    font-size: 16px !important;
+  }
+
+  .app-shell .dialog-backdrop {
+    padding: max(8px, env(safe-area-inset-top, 0px)) 8px max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-shell :where(.record-dialog, .lead-detail-dialog, .company-profile-dialog) {
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .app-shell .record-dialog > form > footer {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .module-content :where(.leads-page-heading, .panel-heading, .deal-workspace-heading) {
+    align-items: flex-start;
+  }
+
+  .app-shell .deals-feature .deal-metric-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .deals-feature .deal-metric-row .metric-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell .deals-feature .deal-toolbar-leading {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .deals-feature .deal-pipeline-select select,
+  .app-shell .deals-feature .deal-view-select select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-shell .deals-feature .deal-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell .deals-feature .deal-filters .module-search {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  .app-shell :where(.module-table-footer, .vendor-table-footer, .billing-table-footer) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Keep wide records and their positioned descendants inside the scroll area. */
+.app-shell :is(.deal-workspace, .vendor-directory) > .table-scroll,
+.app-shell .deal-workspace > .deal-board-scroll {
+  position: relative;
+  contain: inline-size;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* Let the feature grid shrink even when its table needs more room. */
+.app-shell :is(.deals-feature, .vendors-feature) {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -1,0 +1,101 @@
+.root {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  border: 1px solid var(--ui-line, #e8e4f3);
+  border-radius: 14px;
+  background: var(--ui-surface, #fff);
+  padding: 14px 16px;
+}
+
+.summary {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary strong {
+  color: var(--ui-ink, #33304a);
+  font-size: 13px;
+}
+
+.summary p {
+  margin: 4px 0 0;
+  color: var(--ui-muted, #77738b);
+  font-size: 12px;
+}
+
+.remaining {
+  flex: 0 0 auto;
+  color: var(--ui-accent, #5142a9);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-accent, #6754d8) 18%, var(--ui-surface, #fff));
+  color: var(--ui-accent, #6754d8);
+  accent-color: var(--ui-accent, #6754d8);
+}
+
+.progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-accent, #6754d8) 18%, var(--ui-surface, #fff));
+}
+
+.progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--ui-accent, #6754d8);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--ui-accent, #6754d8);
+}
+
+.upgrade {
+  justify-self: start;
+  color: var(--ui-accent, #5142a9);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.upgrade:hover {
+  text-decoration: underline;
+}
+
+.loading,
+.error {
+  margin: 0;
+  border-radius: 10px;
+  background: var(--ui-surface, #fff);
+  padding: 12px 14px;
+  color: var(--ui-muted, #77738b);
+  font-size: 12px;
+}
+
+.error {
+  color: #aa3434;
+}
+
+@media (max-width: 480px) {
+  .root {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .summary {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,110 @@
+.root { display: grid; gap: 12px; }
+.compact { display: grid; gap: 12px; }
+.compactTrigger { justify-self: start; }
+.modalBackdrop { position: fixed; z-index: 1250; inset: 0; display: grid; place-items: center; background: rgb(18 24 31 / 52%); padding: 20px; }
+.modal { display: grid; width: min(880px, 100%); max-height: min(90vh, 900px); overflow: auto; gap: 14px; border: 1px solid #e8e5f0; border-radius: 16px; background: #fff; padding: 18px; box-shadow: 0 24px 80px rgb(0 0 0 / 24%); }
+.modalHeading { position: sticky; z-index: 1; top: -18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin: -18px -18px 0; border-bottom: 1px solid #eeecf4; background: #fff; padding: 18px; }
+.modalHeading h2 { margin: 0; color: #3e3b58; font-family: "Manrope", sans-serif; font-size: 18px; }
+.modalHeading p { margin: 5px 0 0; color: #77728e; font-size: 12px; line-height: 1.5; }
+.modalClose { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border: 1px solid #e8e5f0; border-radius: 9px; background: #fff; color: #625e76; font-size: 22px; cursor: pointer; }
+.modalClose:disabled { opacity: .6; cursor: wait; }
+.heading strong { color: #3e3b58; font-family: "Manrope", sans-serif; font-size: 11px; }
+.heading p { margin: 4px 0 0; color: #8d899f; font-size: 9px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.actions label { cursor: pointer; }
+.filename { color: #8d899f; font-size: 9px; }
+.mapping { display: grid; gap: 10px; border-top: 1px solid #eeecf4; padding-top: 12px; }
+.mapping > strong, .preview > strong { color: #514d68; font-size: 10px; }
+.mappingFields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.mappingFields label { display: grid; gap: 5px; color: #77728e; font-size: 9px; }
+.mappingFields select { min-width: 0; height: 32px; border: 1px solid #e8e5f0; border-radius: 6px; background: #fff; padding: 0 7px; color: #625e76; font-size: 9px; }
+.mapping p { margin: 0; color: #8d899f; font-size: 9px; }
+.preview { display: grid; gap: 10px; }
+.tableWrap { max-height: 270px; overflow: auto; border: 1px solid #eeecf4; border-radius: 7px; }
+.tableWrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.tableWrap th, .tableWrap td { border-bottom: 1px solid #f0eef5; padding: 8px; color: #625e76; font-size: 9px; }
+.tableWrap th { position: sticky; top: 0; background: #faf9fc; color: #8d899f; font-size: 8px; }
+.error, .notice { margin: 0; border-radius: 6px; padding: 9px 10px; font-size: 9px; }
+.error { background: #fff5f4; color: #a34f4b; }
+.notice { background: #f4fbf6; color: #386e4d; }
+.reset { justify-self: start; border: 0; background: transparent; padding: 3px 0; color: #6959b3; font-size: 9px; cursor: pointer; }
+@media (max-width: 650px) { .mappingFields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .modalBackdrop { align-items: end; padding: 8px; }
+  .modal { width: 100%; max-height: 94dvh; border-radius: 14px; padding: 14px; }
+  .modalHeading { top: -14px; margin: -14px -14px 0; padding: 14px; }
+}
+
+:global(html[data-color-mode="dark"]) .root {
+  color: #e8ebf3;
+}
+
+:global(html[data-color-mode="dark"]) .modal {
+  border-color: #343944;
+  background: #1b1e26;
+  color: #e8ebf3;
+}
+
+:global(html[data-color-mode="dark"]) .modalHeading {
+  border-color: #343944;
+  background: #1b1e26;
+}
+
+:global(html[data-color-mode="dark"]) .modalHeading h2 {
+  color: #e8ebf3;
+}
+
+:global(html[data-color-mode="dark"]) .modalHeading p {
+  color: #a4aec0;
+}
+
+:global(html[data-color-mode="dark"]) .modalClose {
+  border-color: #343944;
+  background: #232833;
+  color: #c1c9d8;
+}
+
+:global(html[data-color-mode="dark"]) .mapping {
+  border-color: #292d38;
+}
+
+:global(html[data-color-mode="dark"]) .heading strong,
+:global(html[data-color-mode="dark"]) .mapping > strong,
+:global(html[data-color-mode="dark"]) .preview > strong {
+  color: #e8ebf3;
+}
+
+:global(html[data-color-mode="dark"]) .heading p,
+:global(html[data-color-mode="dark"]) .filename,
+:global(html[data-color-mode="dark"]) .mappingFields label,
+:global(html[data-color-mode="dark"]) .mapping p {
+  color: #a4aec0;
+}
+
+:global(html[data-color-mode="dark"]) .mappingFields select,
+:global(html[data-color-mode="dark"]) .tableWrap {
+  border-color: #343944;
+  background: #151c29;
+  color: #e8ebf3;
+}
+
+:global(html[data-color-mode="dark"]) .tableWrap th,
+:global(html[data-color-mode="dark"]) .tableWrap td {
+  border-color: #292d38;
+  color: #c1c9d8;
+}
+
+:global(html[data-color-mode="dark"]) .tableWrap th {
+  background: #1b1e26;
+  color: #a4aec0;
+}
+
+:global(html[data-color-mode="dark"]) .error {
+  background: #281c22;
+  color: #f0b5b5;
+}
+
+:global(html[data-color-mode="dark"]) .notice {
+  background: #172922;
+  color: #a7e0c3;
+}

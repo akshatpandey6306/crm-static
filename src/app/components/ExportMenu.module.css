@@ -1,0 +1,108 @@
+.root {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.root > button {
+  gap: 7px;
+}
+
+.menu {
+  position: fixed;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  gap: 8px;
+  overflow: auto;
+  border: 1px solid var(--ui-line, #e5e2ed);
+  border-radius: 9px;
+  background: var(--ui-surface, #fff);
+  padding: 10px;
+  box-shadow: var(--ui-shadow-raised, 0 12px 30px rgb(34 31 51 / 15%));
+}
+
+.formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.menu .formats > button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 7px 10px;
+  color: var(--ui-ink, #39364e);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu .formats > button:hover,
+.menu .formats > button:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--ui-accent, #6656d6) 10%, transparent);
+  color: var(--ui-accent-strong, #5141bd);
+}
+
+.selectionGroup {
+  display: grid;
+  gap: 6px;
+  color: var(--ui-ink, #39364e);
+  font-size: 12px;
+}
+
+.selectionGroup > label,
+.selectionList > label {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.selectionGroup input {
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: var(--ui-accent, #6656d6);
+}
+
+.selectionList {
+  display: grid;
+  max-height: 112px;
+  gap: 4px;
+  overflow: auto;
+  border: 1px solid var(--ui-line, #e5e2ed);
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.loading {
+  margin: 4px;
+  color: var(--ui-muted, #6e6b7e);
+  font-size: 12px;
+}
+
+.error {
+  position: absolute;
+  z-index: 121;
+  top: calc(100% + 5px);
+  right: 0;
+  min-width: 220px;
+  max-width: min(340px, 85vw);
+  border: 1px solid #e8c6c3;
+  border-radius: 8px;
+  background: #fff7f6;
+  padding: 8px 10px;
+  color: #93443f;
+  font-size: 11px;
+  line-height: 1.4;
+  box-shadow: 0 8px 20px rgb(55 36 34 / 10%);
+}

@@ -1,0 +1,17 @@
+/* Keep dark-theme status and helper text readable against the dark workspace. */
+html[data-color-mode="dark"] .app-shell .subscription-expiry-banner strong {
+  background: #76520b;
+  color: #fff;
+}
+
+html[data-color-mode="dark"] .app-shell .subscription-expiry-banner.is-urgent strong {
+  background: #92382f;
+}
+
+html[data-color-mode="dark"] .app-shell .table-pagination {
+  color: #aaa3c2;
+}
+
+html[data-color-mode="dark"] .app-shell .subscription-checkout-error {
+  color: #ff8a80 !important;
+}
